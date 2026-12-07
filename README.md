@@ -2,6 +2,8 @@
 
 *by SmokedSalmonSounds*
 
+<p align="center"><img src="docs/screenshot.png" alt="Dreamwarp plugin window in FL Studio" width="380"></p>
+
 A psychedelic multi-effect plugin (VST3 + CLAP) for FL Studio and other DAWs, written in Rust with [nih-plug](https://github.com/robbert-vdh/nih-plug).
 
 Free and open source. It runs on Windows, macOS (Apple Silicon and Intel) and Linux.
