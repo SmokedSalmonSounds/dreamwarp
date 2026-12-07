@@ -1,6 +1,6 @@
 [package]
 name = "dreamwarp"
-version = "0.1.0"
+version = "0.1.1"
 edition = "2021"
 description = "Psychedelic multi-effect: warp, phaser, tape echo and shimmer space"
 license = "GPL-3.0-or-later"
@@ -23,3 +23,9 @@ strip = "symbols"
 
 [dev-dependencies]
 hound = "3.5"
+
+# nih-plug pins baseview from Dec 2024, which drops mouse clicks in FL Studio on
+# macOS (the plugin window is never "key", so clicks never reach the editor).
+# Use the commit that fixes it: https://github.com/RustAudio/baseview/pull/228
+[patch."https://github.com/RustAudio/baseview.git"]
+baseview = { git = "https://github.com/RustAudio//baseview.git", rev = "b519246f07a9b2a041399bf7c4f6442a2e015286" }
