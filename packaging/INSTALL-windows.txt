@@ -1,0 +1,12 @@
+Dreamwarp - install on Windows (64-bit)
+
+1. Copy the "Dreamwarp.vst3" folder into:
+     C:\Program Files\Common Files\VST3\
+   (Optional) Copy "Dreamwarp.clap" into:
+     C:\Program Files\Common Files\CLAP\
+   Create the CLAP folder if it does not exist. Windows will ask for admin rights.
+
+2. FL Studio: Options > Manage plugins > Find more plugins,
+   then load Dreamwarp on a mixer insert.
+
+Dreamwarp is free software under the GNU GPL v3 (see LICENSE.txt).

@@ -1,0 +1,95 @@
+name: Build
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: ${{ matrix.name }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: windows
+            os: windows-latest
+          - name: macos-universal
+            os: macos-latest
+          - name: linux
+            os: ubuntu-22.04
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Linux dependencies
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libasound2-dev libgl-dev libjack-dev libx11-xcb-dev \
+            libxcb1-dev libxcb-dri2-0-dev libxcb-icccm4-dev libxcursor-dev \
+            libxkbcommon-dev libxcb-shape0-dev libxcb-xfixes0-dev
+
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ runner.os == 'macOS' && 'x86_64-apple-darwin,aarch64-apple-darwin' || '' }}
+
+      - uses: Swatinem/rust-cache@v2
+
+      - name: Test
+        run: cargo test --release
+
+      - name: Bundle (macOS universal)
+        if: runner.os == 'macOS'
+        run: |
+          cargo xtask bundle-universal dreamwarp --release
+          codesign --force --deep --sign - target/bundled/Dreamwarp.vst3
+          codesign --force --deep --sign - target/bundled/Dreamwarp.clap
+
+      - name: Bundle
+        if: runner.os != 'macOS'
+        run: cargo xtask bundle dreamwarp --release
+
+      - name: Package
+        shell: bash
+        run: |
+          mkdir -p package/Dreamwarp
+          cp -R target/bundled/Dreamwarp.vst3 target/bundled/Dreamwarp.clap package/Dreamwarp/
+          cp packaging/INSTALL-${{ matrix.name }}.txt package/Dreamwarp/INSTALL.txt
+          cp LICENSE package/Dreamwarp/LICENSE.txt
+          cd package
+          zipfile="Dreamwarp-${{ matrix.name }}.zip"
+          case "$RUNNER_OS" in
+            Windows) 7z a "$zipfile" Dreamwarp ;;
+            macOS)   ditto -c -k --keepParent Dreamwarp "$zipfile" ;;
+            Linux)   zip -r "$zipfile" Dreamwarp ;;
+          esac
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Dreamwarp-${{ matrix.name }}
+          path: package/Dreamwarp-${{ matrix.name }}.zip
+
+  release:
+    name: Publish release
+    needs: build
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+          merge-multiple: true
+
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: artifacts/*.zip
+          generate_release_notes: true

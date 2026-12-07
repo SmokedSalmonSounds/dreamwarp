@@ -1,0 +1,8 @@
+Dreamwarp - install on Linux (x86_64)
+
+1. Copy Dreamwarp.vst3 into  ~/.vst3/
+   Copy Dreamwarp.clap into  ~/.clap/
+
+2. Rescan plugins in your DAW (Bitwig, Reaper, Ardour, ...).
+
+Dreamwarp is free software under the GNU GPL v3 (see LICENSE.txt).

@@ -1,0 +1,25 @@
+[package]
+name = "dreamwarp"
+version = "0.1.0"
+edition = "2021"
+description = "Psychedelic multi-effect: warp, phaser, tape echo and shimmer space"
+license = "GPL-3.0-or-later"
+authors = ["SmokedSalmonSounds"]
+repository = "https://github.com/SmokedSalmonSounds/dreamwarp"
+
+[workspace]
+members = ["xtask"]
+
+[lib]
+crate-type = ["cdylib", "lib"]
+
+[dependencies]
+nih_plug = { git = "https://github.com/robbert-vdh/nih-plug.git" }
+nih_plug_egui = { git = "https://github.com/robbert-vdh/nih-plug.git" }
+
+[profile.release]
+lto = "thin"
+strip = "symbols"
+
+[dev-dependencies]
+hound = "3.5"

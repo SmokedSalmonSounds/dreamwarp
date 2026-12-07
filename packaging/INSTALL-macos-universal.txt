@@ -1,0 +1,14 @@
+Dreamwarp - install on macOS (Apple Silicon or Intel)
+
+1. Copy Dreamwarp.vst3 into  ~/Library/Audio/Plug-Ins/VST3/
+   Copy Dreamwarp.clap into  ~/Library/Audio/Plug-Ins/CLAP/
+   (In Finder: Go > Go to Folder..., paste the path. Create the folder if missing.)
+
+2. This plugin is not notarized by Apple, so macOS blocks it after a download.
+   Open Terminal and run:
+     xattr -dr com.apple.quarantine ~/Library/Audio/Plug-Ins/VST3/Dreamwarp.vst3 ~/Library/Audio/Plug-Ins/CLAP/Dreamwarp.clap
+
+3. FL Studio: Options > Manage plugins > Find more plugins,
+   then load Dreamwarp on a mixer insert.
+
+Dreamwarp is free software under the GNU GPL v3 (see LICENSE.txt).
