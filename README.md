@@ -20,6 +20,8 @@ Grab the zip for your system from the **Releases** page, unzip it, and follow `I
 
 Then in FL Studio: **Options → Manage plugins → Find more plugins**, and load Dreamwarp on a mixer insert.
 
+> **Windows note:** the Windows build is new and hasn't been tested in FL Studio yet. If something doesn't work, please [open an issue](https://github.com/SmokedSalmonSounds/dreamwarp/issues) with your Windows and FL Studio versions.
+
 ## Signal chain
 
 ```
